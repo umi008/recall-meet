@@ -1,0 +1,80 @@
+{
+  "name": "recall-meet-mcp",
+  "version": "0.1.0",
+  "description": "MCP server and CLI that send Recall.ai bots to Meet, Zoom and Teams and stream the transcript live",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umi008/recall-meet.git"
+  },
+  "homepage": "https://github.com/umi008/recall-meet#readme",
+  "bugs": {
+    "url": "https://github.com/umi008/recall-meet/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "recall-ai",
+    "meeting",
+    "transcript",
+    "google-meet",
+    "zoom",
+    "teams",
+    "claude"
+  ],
+  "mcpName": "io.github.umi008/recall-meet",
+  "type": "module",
+  "bin": {
+    "recall-meet-mcp": "dist/mcp.js",
+    "recall-meet": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "config.env.example"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "mutate": "stryker run",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@fast-check/vitest": "^0.6.2",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@ngrok/ngrok": "^1.8.1",
+    "pino": "^10.4.0",
+    "ws": "^8.23.3",
+    "zod": "^4.6.7"
+  },
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+}

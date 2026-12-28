@@ -1,0 +1,28 @@
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: pnpm lint
+        language: system
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: pnpm format:check
+        language: system
+        pass_filenames: false
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: "v4.20.1"
+    hooks:
+      - id: commitizen
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: "v8.30.0"
+    hooks:
+      - id: gitleaks
+      - id: gitleaks
+        alias: secrets
+        name: secrets (history)
+        entry: gitleaks git --redact --verbose
+        stages: [manual]

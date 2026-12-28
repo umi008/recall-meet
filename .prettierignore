@@ -1,0 +1,6 @@
+coverage
+dist
+reports
+pnpm-lock.yaml
+odd
+docs/Engineering_standards.md

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.umi008/recall-meet",
+  "description": "Send Recall.ai bots to Meet, Zoom and Teams calls and follow transcript and chat live.",
+  "version": "0.1.0",
+  "repository": { "url": "https://github.com/umi008/recall-meet", "source": "github" },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "recall-meet-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "RECALL_API_KEY",
+          "description": "Recall.ai API key. Usually set by `recall-meet setup` in the config file instead.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        { "name": "RECALL_REGION", "description": "Recall.ai region, default us-east-1.", "isRequired": false },
+        {
+          "name": "RECALL_WEBHOOK_SECRET",
+          "description": "Recall.ai workspace secret (whsec_...) used to verify websocket signatures.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WS_TOKEN",
+          "description": "Shared token for the websocket when no webhook secret is set.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        { "name": "TUNNEL", "description": "ngrok (default) or manual.", "isRequired": false },
+        {
+          "name": "NGROK_AUTHTOKEN",
+          "description": "ngrok authtoken for the in-process tunnel.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        { "name": "NGROK_DOMAIN", "description": "Static ngrok domain.", "isRequired": false },
+        {
+          "name": "PUBLIC_URL",
+          "description": "Public https URL of your own tunnel (TUNNEL=manual).",
+          "isRequired": false
+        },
+        { "name": "RECEIVER_PORT", "description": "Local receiver port, default 8787.", "isRequired": false },
+        {
+          "name": "MEETINGS_DIR",
+          "description": "Where meeting files are stored, default ~/meetings.",
+          "isRequired": false
+        },
+        { "name": "BOT_NAME", "description": "Default bot display name, default Notetaker.", "isRequired": false },
+        { "name": "RETENTION_HOURS", "description": "Hours Recall.ai keeps media, default 168.", "isRequired": false },
+        { "name": "JOIN_MESSAGE", "description": "Chat notice the bot posts when it joins.", "isRequired": false },
+        { "name": "LOG_LEVEL", "description": "fatal, error, warn, info, debug, trace or silent.", "isRequired": false }
+      ]
+    }
+  ]
+}
